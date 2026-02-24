@@ -1,0 +1,190 @@
+/* === CSS変数（モード別テーマカラー） === */
+:root {
+    --color-work: #e74c3c;
+    --color-work-bg: #fdf2f2;
+    --color-short-break: #27ae60;
+    --color-short-break-bg: #f0faf4;
+    --color-long-break: #2980b9;
+    --color-long-break-bg: #eef6fc;
+    --color-current: var(--color-work);
+    --color-current-bg: var(--color-work-bg);
+    --font-family: 'Segoe UI', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+}
+
+/* === リセット・基本 === */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--color-current-bg);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.5s ease;
+}
+
+/* === コンテナ === */
+.container {
+    background: #fff;
+    border-radius: 20px;
+    padding: 40px 36px;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.app-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 24px;
+}
+
+/* === モード切替タブ === */
+.mode-tabs {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 32px;
+}
+
+.mode-tab {
+    background: #f0f0f0;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 0.85rem;
+    font-family: var(--font-family);
+    cursor: pointer;
+    color: #666;
+    transition: all 0.3s ease;
+}
+
+.mode-tab:hover {
+    background: #e0e0e0;
+}
+
+.mode-tab.active {
+    background: var(--color-current);
+    color: #fff;
+    font-weight: 600;
+}
+
+/* === タイマー表示 === */
+.timer-display {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    margin: 0 auto 32px;
+}
+
+.progress-ring {
+    width: 100%;
+    height: 100%;
+}
+
+.progress-ring__bg {
+    stroke: #eee;
+}
+
+.progress-ring__circle {
+    stroke: var(--color-current);
+    transition: stroke-dashoffset 0.5s linear, stroke 0.5s ease;
+}
+
+.timer-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 3rem;
+    font-weight: 700;
+    color: #333;
+    letter-spacing: 2px;
+}
+
+/* === 操作ボタン === */
+.controls {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 28px;
+}
+
+.btn {
+    border: none;
+    border-radius: 12px;
+    padding: 12px 32px;
+    font-size: 1rem;
+    font-family: var(--font-family);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-start {
+    background: var(--color-current);
+    color: #fff;
+    min-width: 120px;
+}
+
+.btn-reset {
+    background: #f0f0f0;
+    color: #666;
+}
+
+.btn-reset:hover {
+    background: #e0e0e0;
+}
+
+/* === セッションインジケーター === */
+.session-indicator {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.session-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ddd;
+    transition: background 0.3s ease;
+}
+
+.session-dot.completed {
+    background: var(--color-current);
+}
+
+/* === レスポンシブ === */
+@media (max-width: 480px) {
+    .container {
+        padding: 28px 20px;
+        border-radius: 0;
+        max-width: 100%;
+        width: 100%;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .timer-text {
+        font-size: 2.5rem;
+    }
+}

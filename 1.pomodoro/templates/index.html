@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ポモドーロタイマー</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1 class="app-title">ポモドーロタイマー</h1>
+
+        <!-- モード切替タブ -->
+        <div class="mode-tabs">
+            <button class="mode-tab active" data-mode="WORK">作業</button>
+            <button class="mode-tab" data-mode="SHORT_BREAK">短い休憩</button>
+            <button class="mode-tab" data-mode="LONG_BREAK">長い休憩</button>
+        </div>
+
+        <!-- タイマー表示 -->
+        <div class="timer-display">
+            <svg class="progress-ring" viewBox="0 0 220 220">
+                <circle class="progress-ring__bg" cx="110" cy="110" r="100"
+                        stroke-width="8" fill="none" />
+                <circle class="progress-ring__circle" cx="110" cy="110" r="100"
+                        stroke-width="8" fill="none"
+                        stroke-linecap="round"
+                        transform="rotate(-90 110 110)" />
+            </svg>
+            <div class="timer-text" id="timer-text">25:00</div>
+        </div>
+
+        <!-- 操作ボタン -->
+        <div class="controls">
+            <button class="btn btn-start" id="btn-start">開始</button>
+            <button class="btn btn-reset" id="btn-reset">リセット</button>
+        </div>
+
+        <!-- セッションインジケーター -->
+        <div class="session-indicator" id="session-indicator">
+            <!-- ui.js で動的に生成 -->
+        </div>
+    </div>
+
+    <!-- 設定値をJSに渡す -->
+    <script>
+        const APP_SETTINGS = {
+            work_duration: {{ settings.work_duration }},
+            short_break: {{ settings.short_break }},
+            long_break: {{ settings.long_break }},
+            rounds: {{ settings.rounds }}
+        };
+    </script>
+    <script src="{{ url_for('static', filename='js/timer.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/ui.js') }}"></script>
+</body>
+</html>
